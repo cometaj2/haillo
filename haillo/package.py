@@ -1,4 +1,4 @@
-__version__ = "2.0.0"
+__version__ = "2.0.1"
 dependencies = ["huckle>=6.0.0,<7.0.0",
                 "hcli_hai>=5.0.0,<6.0.0",
                 "sounddevice==0.5.6",
