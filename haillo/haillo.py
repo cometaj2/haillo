@@ -28,12 +28,12 @@ from haillo.voice import summary as s
 class ShellWrapper:
 
     def __init__(self):
+        self.mux = m.MuxApp()
+        self.mux.paint_logo()
+
         self.su = s.Summary()
         self.vc = v.VoiceController()
         self.ag = a.Agent()
-
-        self.mux = m.MuxApp()
-        self.mux.paint_logo()
 
         self.leader_buffer: Optional[bytes] = None
 

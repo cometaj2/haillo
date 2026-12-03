@@ -16,15 +16,14 @@ class Summary():
         self.summary_thread: Optional[threading.Thread] = None
         self.summary_latest: Optional[str] = None
 
-        self.summary_latest = self.latest_summary_id()
+        self.vc = v.VoiceController()
+
         self.summary_thread = threading.Thread(
             target=self.monitor_summaries,
             name="summary-monitor",
             daemon=True,
         )
         self.summary_thread.start()
-
-        self.vc = v.VoiceController()
 
     def select_summary_and_stream(self) -> bool:
         """
@@ -109,6 +108,9 @@ class Summary():
         return ids[-1] if ids else None
 
     def monitor_summaries(self) -> None:
+        # Establish the initial baseline in the background.
+        self.summary_latest = self.latest_summary_id()
+
         while not self.summary_stop.wait(5):
             latest = self.latest_summary_id()
 
